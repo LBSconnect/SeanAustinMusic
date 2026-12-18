@@ -19,7 +19,7 @@ const serviceDetails: Record<string, string> = {
   "Wedding Dedication": "From $250 USD. Include the couple's names, occasion/date, pronunciation guidance and desired message.",
   "Digital Music Package": "Planned $15–$25 USD. Register your interest and preferred format. No payment is taken.",
   "Music Licensing": "Include track, project, intended usage, territories, term and budget. Rights and pricing require confirmation.",
-  "Lovers Rock Live Interest": "Tell us your city, role and interest in the planned virtual showcase. The date is to be announced.",
+  "Lovers Rock Live Interest": "Tell us your city, role and interest in the free January 31, 2027 YouTube premiere at noon Houston time. The watch link will follow.",
 };
 
 export default function ContactPage() {
