@@ -10,6 +10,7 @@ const quickLinks = [
   { href: "/tour", label: "Tour Dates" },
   { href: "/social", label: "Social" },
   { href: "/contact", label: "Contact" },
+  { href: "/artist-services", label: "Artist Services" },
   { href: "/merch", label: "Merch" },
   { href: "/epk", label: "Press Kit" },
   { href: "/reggae-artist-houston-texas", label: "Reggae Artist Houston" },
