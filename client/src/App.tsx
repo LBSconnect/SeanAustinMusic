@@ -16,6 +16,7 @@ import VideosPage from "@/pages/videos";
 import TourPage from "@/pages/tour";
 import SocialPage from "@/pages/about";
 import ContactPage from "@/pages/contact";
+import ArtistServicesPage from "@/pages/artist-services";
 import EPKPage from "@/pages/epk";
 import MerchPage from "@/pages/merch";
 import ReggaeArtistHoustonPage from "@/pages/reggae-artist-houston";
@@ -34,6 +35,7 @@ function PublicRouter() {
       <Route path="/tour" component={TourPage} />
       <Route path="/social" component={SocialPage} />
       <Route path="/contact" component={ContactPage} />
+      <Route path="/artist-services" component={ArtistServicesPage} />
       <Route path="/epk" component={EPKPage} />
       <Route path="/merch" component={MerchPage} />
       <Route path="/reggae-artist-houston-texas" component={ReggaeArtistHoustonPage} />
