@@ -52,10 +52,10 @@ export default function ArtistServicesPage() {
           </section>
           <section aria-labelledby="showcase-title" className="mt-16 rounded-xl bg-card border border-border p-6 md:p-12">
             <div className="max-w-2xl">
-              <p className="text-sm uppercase tracking-widest text-muted-foreground">Virtual showcase • Date to be announced</p>
+              <p className="text-sm uppercase tracking-widest text-muted-foreground">Free YouTube premiere • January 31, 2027</p>
               <h2 id="showcase-title" className="font-display text-3xl md:text-5xl text-primary font-bold mt-3">Lovers Rock Live</h2>
-              <p className="mt-4 text-muted-foreground leading-relaxed">A planned intimate virtual performance featuring Me Just Know, Fi Yu Forever and selections from The Essentials. Radio presenters, DJs, promoters and music lovers are invited to register interest. Event details will be shared when confirmed.</p>
-              <Button asChild className="mt-6"><Link href={contactLink("Lovers Rock Live Interest")}>Register showcase interest<ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" /></Link></Button>
+              <p className="mt-4 text-muted-foreground leading-relaxed">Join Sean Austin for a free prerecorded virtual concert featuring Me Just Know, Fi Yu Forever and selections from The Essentials. Sunday, January 31, 2027 at 12:00 PM Houston (6 PM London, 7 PM Central European time). The premiere watch link will be added when the performance is uploaded. Register interest for the event details.</p>
+              <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link href={contactLink("Lovers Rock Live Interest")}>Register showcase interest<ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" /></Link></Button><Button asChild variant="outline"><a href="https://www.youtube.com/@SeanAustinReggae" target="_blank" rel="noopener noreferrer">Visit Sean Austin on YouTube</a></Button></div>
             </div>
           </section>
         </Container>
