@@ -13,6 +13,14 @@ import { Mail, Send, Calendar, MapPin, Users } from "lucide-react";
 import Container from "@/components/container";
 
 const DUB_PLATE_INQUIRY = "Dub Plate/Audio Drop";
+const serviceInquiries = ["Wedding Dedication", "Digital Music Package", "Music Licensing", "Lovers Rock Live Interest"] as const;
+const allowedInquiryTypes = new Set<string>(["Booking Inquiry", "Festival Booking", "Private Event", "Corporate Event", DUB_PLATE_INQUIRY, "Press/Media", "Collaboration", "Other", ...serviceInquiries]);
+const serviceDetails: Record<string, string> = {
+  "Wedding Dedication": "From $250 USD. Include the couple's names, occasion/date, pronunciation guidance and desired message.",
+  "Digital Music Package": "Planned $15–$25 USD. Register your interest and preferred format. No payment is taken.",
+  "Music Licensing": "Include track, project, intended usage, territories, term and budget. Rights and pricing require confirmation.",
+  "Lovers Rock Live Interest": "Tell us your city, role and interest in the free February 22, 2027 YouTube premiere at noon Houston time. The watch link will follow.",
+};
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -30,6 +38,15 @@ export default function ContactPage() {
     specialMessage: "",
   });
   const isDubPlate = formData.subject === DUB_PLATE_INQUIRY;
+  const isPerformance = ["Booking Inquiry", "Festival Booking", "Private Event", "Corporate Event"].includes(formData.subject);
+  const detailHint = serviceDetails[formData.subject];
+
+  useEffect(() => {
+    const inquiry = new URLSearchParams(search).get("inquiry");
+    if (inquiry && allowedInquiryTypes.has(inquiry)) {
+      setFormData(prev => ({ ...prev, subject: inquiry }));
+    }
+  }, [search]);
 
   useEffect(() => {
     const params = new URLSearchParams(search);
@@ -62,7 +79,7 @@ export default function ContactPage() {
     onSuccess: () => {
       toast({
         title: "Request Submitted!",
-        description: "Thanks for your booking inquiry. Our team will respond within 48 hours.",
+        description: "Thank you for your inquiry. Our team will be in touch.",
       });
       setFormData({ name: "", email: "", subject: "Booking Inquiry", message: "" });
     },
@@ -120,7 +137,7 @@ export default function ContactPage() {
               Booking & Contact
             </h1>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-              For booking inquiries, please fill out the form below with as much detail as possible.
+              For bookings and artist services, please fill out the form below with as much detail as possible.
             </p>
           </div>
 
@@ -199,6 +216,7 @@ export default function ContactPage() {
                     <option value={DUB_PLATE_INQUIRY}>Dub Plate/Audio Drop</option>
                     <option value="Press/Media">Press/Media</option>
                     <option value="Collaboration">Collaboration</option>
+                    {serviceInquiries.map(inquiry => <option key={inquiry} value={inquiry}>{inquiry}</option>)}
                     <option value="Other">Other</option>
                   </select>
                 </div>
@@ -251,17 +269,13 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <Label htmlFor="message">Event Details *</Label>
+                    <Label htmlFor="message">{isPerformance ? "Event Details" : "Request Details"} *</Label>
+                    {isPerformance && <p className="text-sm text-muted-foreground">Professional performance fee starts at $5,000 USD, with travel and production requirements quoted separately.</p>}
+                    {detailHint && <p className="text-sm text-muted-foreground">{detailHint}</p>}
                     <Textarea
                       id="message"
                       rows={6}
-                      placeholder="Please include:
-• Event date and time
-• Venue name and location
-• Type of event
-• Expected attendance
-• Budget range (if applicable)
-• Any additional requirements"
+                      placeholder={detailHint || (isPerformance ? "Event date, time, venue, city/country, event type, expected attendance, budget and requirements" : "Tell us about your request")}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       required
@@ -289,7 +303,7 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Submit Booking Request
+                      Submit Request
                     </>
                   )}
                 </Button>
